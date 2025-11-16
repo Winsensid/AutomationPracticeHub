@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Forms - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+        <div class="nav-links">
+            <a href="forms.html" class="active">Forms</a>
+            <a href="dynamic.html">Dynamic</a>
+            <a href="interactions.html">Interactions</a>
+            <a href="iframes.html">iFrames</a>
+            <a href="advanced.html">Advanced</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>📝 Basic Form Elements</h1>
+        <p class="subtitle">Practice filling forms, selecting options, and form validation</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Fill text inputs, handle dropdowns, toggle checkboxes and radio buttons, upload files, and submit forms
+            </div>
+            
+            <div class="form-container">
+                <form id="userForm">
+                    <!-- Text Inputs -->
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" data-testid="first-name-input" maxlength="20">
+                        <span class="selector-hint">ID: firstName | TestId: first-name-input | Max: 20 chars</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" maxlength="20">
+                        <span class="selector-hint">ID: lastName | Max: 20 chars</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="test@example.com" required maxlength="50">
+                        <span class="selector-hint">ID: email | Type: email | Max: 50 chars</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" placeholder="Min 8 characters" maxlength="20">
+                        <span class="selector-hint">ID: password | Type: password | Max: 20 chars</span>
+                    </div>
+
+                    <!-- Dropdown -->
+                    <div class="form-group">
+                        <label for="country">Country:</label>
+                        <select id="country" name="country" data-testid="country-select">
+                            <option value="">Select a country</option>
+                            <option value="usa">United States</option>
+                            <option value="canada">Canada</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="australia">Australia</option>
+                            <option value="india">India</option>
+                        </select>
+                        <span class="selector-hint">ID: country | TestId: country-select</span>
+                    </div>
+
+                    <!-- Multi-select -->
+                    <div class="form-group">
+                        <label for="skills">Skills (Multi-select):</label>
+                        <select id="skills" name="skills" multiple size="4">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="csharp">C#</option>
+                        </select>
+                        <span class="selector-hint">ID: skills | Multiple select</span>
+                    </div>
+
+                    <!-- Radio Buttons -->
+                    <div class="form-group">
+                        <label>Experience Level:</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="experience" value="beginner" id="exp-beginner" checked>
+                                Beginner
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="intermediate" id="exp-intermediate">
+                                Intermediate
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="advanced" id="exp-advanced">
+                                Advanced
+                            </label>
+                        </div>
+                        <span class="selector-hint">Name: experience | IDs: exp-beginner, exp-intermediate, exp-advanced</span>
+                    </div>
+
+                    <!-- Checkboxes -->
+                    <div class="form-group">
+                        <label>Frameworks (Check all that apply):</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" name="frameworks" value="playwright" id="fw-playwright">
+                                Playwright
+                            </label>
+                            <label>
+                                <input type="checkbox" name="frameworks" value="selenium" id="fw-selenium">
+                                Selenium
+                            </label>
+                            <label>
+                                <input type="checkbox" name="frameworks" value="cypress" id="fw-cypress">
+                                Cypress
+                            </label>
+                            <label>
+                                <input type="checkbox" name="frameworks" value="puppeteer" id="fw-puppeteer">
+                                Puppeteer
+                            </label>
+                        </div>
+                        <span class="selector-hint">Name: frameworks | IDs: fw-playwright, fw-selenium, etc.</span>
+                    </div>
+
+                    <!-- Date & Time -->
+                    <div class="form-group">
+                        <label for="birthdate">Birth Date:</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                        <span class="selector-hint">ID: birthdate | Type: date</span>
+                    </div>
+
+                    <!-- Range Slider -->
+                    <div class="form-group">
+                        <label for="satisfaction">Satisfaction Level: <span id="satisfactionValue">50</span>%</label>
+                        <input type="range" id="satisfaction" name="satisfaction" min="0" max="100" value="50">
+                        <span class="selector-hint">ID: satisfaction | Type: range</span>
+                    </div>
+
+                    <!-- Textarea -->
+                    <div class="form-group">
+                        <label for="comments">Comments:</label>
+                        <textarea id="comments" name="comments" rows="4" placeholder="Share your thoughts..." maxlength="500"></textarea>
+                        <span class="selector-hint">ID: comments | Max: 500 chars</span>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label for="fileUpload">Upload File:</label>
+                        <input type="file" id="fileUpload" name="fileUpload" accept=".pdf,.txt,.doc">
+                        <span class="selector-hint">ID: fileUpload</span>
+                    </div>
+
+                    <!-- Terms Checkbox -->
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the terms and conditions
+                        </label>
+                        <span class="selector-hint">ID: terms | Required field</span>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="button-group">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Submit Form</button>
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+
+                <div id="formResult" class="result-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="forms.js"></script>
+</body>
+</html>

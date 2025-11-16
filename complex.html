@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Scenarios - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>⚡ Complex Scenarios</h1>
+        <p class="subtitle">Practice advanced automation challenges and complex interactions</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Handle enable/disable states, infinite scroll, and custom components
+            </div>
+
+            <h3>Enable/Disable Challenge</h3>
+            <div class="enable-disable-container">
+                <button id="toggleBtn" class="btn btn-primary">Enable Input</button>
+                <input type="text" id="conditionalInput" placeholder="Type when enabled..." maxlength="50" disabled>
+                <p id="inputStatus" class="status-text">Status: Disabled</p>
+                <span class="selector-hint">Button ID: toggleBtn | Input ID: conditionalInput</span>
+            </div>
+
+            <h3 style="margin-top: 40px;">Infinite Scroll Simulator</h3>
+            <div class="scroll-container" id="scrollContainer">
+                <div id="scrollContent">
+                    <div class="scroll-item">Item 1</div>
+                    <div class="scroll-item">Item 2</div>
+                    <div class="scroll-item">Item 3</div>
+                </div>
+                <div id="loadingIndicator" class="loading-hidden">Loading more...</div>
+                <span class="selector-hint">Container ID: scrollContainer | Items Class: .scroll-item</span>
+            </div>
+
+            <h3 style="margin-top: 40px;">Custom Component</h3>
+            <div class="custom-component" id="customComponent">
+                <div class="component-header">
+                    <span>Custom Widget</span>
+                    <button id="expandBtn" class="btn-small">Expand</button>
+                </div>
+                <div id="componentBody" class="component-body collapsed">
+                    <p>This is hidden content that appears when expanded.</p>
+                    <input type="text" placeholder="Hidden input..." maxlength="50" id="hiddenInput">
+                    <button id="submitComponent" class="btn btn-primary">Submit</button>
+                </div>
+                <span class="selector-hint">Expand ID: expandBtn | Body ID: componentBody</span>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h3>💡 Advanced Techniques:</h3>
+                <div class="code-examples">
+                    <div class="code-example">
+                        <strong>Wait for enabled:</strong>
+                        <code>await page.waitForSelector('#conditionalInput:not([disabled])');</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Scroll into view:</strong>
+                        <code>await element.scrollIntoViewIfNeeded();</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Wait for visibility:</strong>
+                        <code>await page.waitForSelector('#componentBody:not(.collapsed)');</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="complex.js"></script>
+</body>
+</html>

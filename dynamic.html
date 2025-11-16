@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+        <div class="nav-links">
+            <a href="forms.html">Forms</a>
+            <a href="dynamic.html" class="active">Dynamic</a>
+            <a href="interactions.html">Interactions</a>
+            <a href="iframes.html">iFrames</a>
+            <a href="advanced.html">Advanced</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>⏳ Dynamic Content & Waits</h1>
+        <p class="subtitle">Practice handling dynamic elements and implementing wait strategies</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Handle dynamic elements, implement explicit waits, and deal with loading states
+            </div>
+
+            <div class="dynamic-container">
+                <!-- Loading Button -->
+                <div class="form-group">
+                    <h3>Delayed Content Loading</h3>
+                    <button id="loadDataBtn" class="btn btn-primary">Load Data (3s delay)</button>
+                    <div id="loadedContent" class="loaded-content"></div>
+                    <span class="selector-hint">Button ID: loadDataBtn | Content ID: loadedContent</span>
+                </div>
+
+                <!-- Appearing Element -->
+                <div class="form-group">
+                    <h3>Show/Hide Element</h3>
+                    <button id="showHiddenBtn" class="btn btn-primary">Show Hidden Element</button>
+                    <div id="hiddenElement" class="hidden-element" style="display: none;">
+                        🎉 This element was hidden! Well done finding it!
+                    </div>
+                    <span class="selector-hint">Button ID: showHiddenBtn | Element ID: hiddenElement</span>
+                </div>
+
+                <!-- Dynamic List -->
+                <div class="form-group">
+                    <h3>Dynamic List Manipulation</h3>
+                    <button id="addItemBtn" class="btn btn-primary">Add List Item</button>
+                    <button id="removeItemBtn" class="btn btn-secondary">Remove Last Item</button>
+                    <p class="limit-note">⚠️ Maximum 10 items allowed</p>
+                    <ul id="dynamicList" class="dynamic-list"></ul>
+                    <span class="selector-hint">Add Button ID: addItemBtn | List ID: dynamicList | Max: 10 items</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="form-group">
+                    <h3>Progress Bar</h3>
+                    <button id="startProgressBtn" class="btn btn-primary">Start Progress</button>
+                    <div class="progress-container">
+                        <div id="progressBar" class="progress-bar" style="width: 0%;">0%</div>
+                    </div>
+                    <span class="selector-hint">Progress ID: progressBar | Wait for 100% completion</span>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="form-group">
+                    <h3>Countdown Timer</h3>
+                    <button id="startCountdownBtn" class="btn btn-primary">Start Countdown (5s)</button>
+                    <div id="countdownDisplay" class="countdown-display">5</div>
+                    <div id="countdownComplete" class="result-box" style="display: none;">⏰ Countdown Complete!</div>
+                    <span class="selector-hint">Button ID: startCountdownBtn | Display ID: countdownDisplay</span>
+                </div>
+
+                <!-- Text Change -->
+                <div class="form-group">
+                    <h3>Text Updates</h3>
+                    <button id="updateTextBtn" class="btn btn-primary">Update Text</button>
+                    <div id="dynamicText" class="dynamic-text">Original Text</div>
+                    <span class="selector-hint">Button ID: updateTextBtn | Text ID: dynamicText</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="dynamic.js"></script>
+</body>
+</html>

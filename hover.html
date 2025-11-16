@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Actions - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>🖱️ Hover Actions & Tooltips</h1>
+        <p class="subtitle">Practice mouse hover interactions and revealing hidden content</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Hover over elements to reveal tooltips and dropdown menus
+            </div>
+
+            <h3>Hover for Tooltips</h3>
+            <div class="hover-container">
+                <div class="hover-item" data-tooltip="This is tooltip 1" id="hover1">
+                    Hover over me #1
+                </div>
+                <div class="hover-item" data-tooltip="This is tooltip 2" id="hover2">
+                    Hover over me #2
+                </div>
+                <div class="hover-item" data-tooltip="This is tooltip 3" id="hover3">
+                    Hover over me #3
+                </div>
+                <span class="selector-hint">Class: .hover-item | Attribute: data-tooltip</span>
+            </div>
+
+            <h3 style="margin-top: 40px;">Hover Dropdown Menu</h3>
+            <div class="dropdown-hover">
+                <button class="dropdown-trigger" id="dropdownTrigger">Hover Menu ▼</button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <a href="#" id="menu-option1">Option 1</a>
+                    <a href="#" id="menu-option2">Option 2</a>
+                    <a href="#" id="menu-option3">Option 3</a>
+                </div>
+                <span class="selector-hint">Trigger ID: dropdownTrigger | Content ID: dropdownContent</span>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h3>💡 Hover Techniques:</h3>
+                <div class="code-examples">
+                    <div class="code-example">
+                        <strong>Playwright:</strong>
+                        <code>await page.locator('#hover1').hover();</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Selenium:</strong>
+                        <code>ActionChains(driver).move_to_element(element).perform()</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+</body>
+</html>

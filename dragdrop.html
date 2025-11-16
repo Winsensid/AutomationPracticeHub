@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>🎯 Drag & Drop</h1>
+        <p class="subtitle">Practice dragging elements and dropping them into target zones</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Drag items from source to target, maximum 3 items allowed
+            </div>
+
+            <div class="drag-container">
+                <div class="drag-zone">
+                    <h3>Draggable Items</h3>
+                    <div class="draggable-item" id="drag1" draggable="true">Item 1</div>
+                    <div class="draggable-item" id="drag2" draggable="true">Item 2</div>
+                    <div class="draggable-item" id="drag3" draggable="true">Item 3</div>
+                    <span class="selector-hint">Class: .draggable-item | IDs: drag1, drag2, drag3</span>
+                </div>
+                <div class="drop-zone" id="dropZone">
+                    <h3>Drop Zone</h3>
+                    <p>Drop items here (Max: 3 items)</p>
+                    <span class="selector-hint">ID: dropZone | Limit: 3 items</span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 How to Drag & Drop:</h3>
+                <div class="code-examples">
+                    <div class="code-example">
+                        <strong>Playwright:</strong>
+                        <code>await page.locator('#drag1').dragTo(page.locator('#dropZone'));</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Selenium:</strong>
+                        <code>ActionChains(driver).drag_and_drop(source, target).perform()</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="dragdrop.js"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iFrames - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+        <div class="nav-links">
+            <a href="forms.html">Forms</a>
+            <a href="dynamic.html">Dynamic</a>
+            <a href="interactions.html">Interactions</a>
+            <a href="iframes.html" class="active">iFrames</a>
+            <a href="advanced.html">Advanced</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>🖼️ iFrames</h1>
+        <p class="subtitle">Practice switching between frames and interacting with nested content</p>
+    </header>
+
+    <main>
+        <!-- Basic iFrame Section -->
+        <section class="practice-section">
+            <h2>Basic iFrame Interaction</h2>
+            <div class="hint">
+                <strong>Practice Goals:</strong> Switch to iframe context, interact with elements inside, then switch back to main content
+            </div>
+
+            <div class="iframe-container">
+                <h3>Simple iFrame</h3>
+                <iframe id="testFrame" name="testFrame" srcdoc="
+                    <html>
+                        <head>
+                            <style>
+                                body { 
+                                    font-family: Arial; 
+                                    padding: 20px; 
+                                    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+                                }
+                                h2 { color: #333; }
+                                input { 
+                                    width: 100%; 
+                                    padding: 10px; 
+                                    margin: 10px 0; 
+                                    border: 2px solid #667eea; 
+                                    border-radius: 5px; 
+                                    font-size: 1em;
+                                }
+                                button { 
+                                    padding: 10px 20px; 
+                                    background: #667eea; 
+                                    color: white; 
+                                    border: none; 
+                                    border-radius: 5px; 
+                                    cursor: pointer; 
+                                    font-size: 1em;
+                                    font-weight: bold;
+                                }
+                                button:hover { background: #764ba2; }
+                                #frameResult { 
+                                    margin-top: 15px; 
+                                    padding: 15px; 
+                                    background: white; 
+                                    border-radius: 5px; 
+                                    display: none;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <h2>Inside iFrame Content</h2>
+                            <p>This content is inside an iframe.</p>
+                            <input type='text' id='frameInput' placeholder='Type something in iframe...' />
+                            <button id='frameButton'>Click Me!</button>
+                            <div id='frameResult'></div>
+                            <script>
+                                document.getElementById('frameButton').onclick = function() { 
+                                    const input = document.getElementById('frameInput').value;
+                                    const result = document.getElementById('frameResult');
+                                    result.textContent = '✅ Button clicked! Input: ' + (input || 'Nothing entered');
+                                    result.style.display = 'block';
+                                };
+                            </script>
+                        </body>
+                    </html>
+                "></iframe>
+                <span class="selector-hint">iFrame ID: testFrame | Name: testFrame | Inside: frameInput, frameButton, frameResult</span>
+            </div>
+        </section>
+
+        <!-- Nested iFrames Section -->
+        <section class="practice-section">
+            <h2>Nested iFrames</h2>
+            <div class="hint">
+                <strong>Practice Goals:</strong> Handle multiple levels of nested frames - switch to parent frame, then to child frame
+            </div>
+
+            <div class="iframe-container">
+                <h3>Parent Frame with Nested Frame Inside</h3>
+                <iframe id="parentFrame" name="parentFrame" srcdoc="
+                    <html>
+                        <head>
+                            <style>
+                                body { 
+                                    font-family: Arial; 
+                                    padding: 20px; 
+                                    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+                                }
+                                h3 { color: #333; }
+                                p { background: white; padding: 10px; border-radius: 5px; }
+                                iframe { 
+                                    width: 100%; 
+                                    height: 200px; 
+                                    border: 3px solid #ff6b6b; 
+                                    border-radius: 8px; 
+                                    margin-top: 15px;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <h3>Parent Frame Level</h3>
+                            <p id='parentText'>This is the parent frame. The nested frame is below.</p>
+                            <iframe id='nestedFrame' name='nestedFrame' srcdoc=&quot;
+                                <html>
+                                    <head>
+                                        <style>
+                                            body { 
+                                                font-family: Arial; 
+                                                padding: 15px; 
+                                                background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+                                            }
+                                            button { 
+                                                padding: 10px 20px; 
+                                                background: #ff6b6b; 
+                                                color: white; 
+                                                border: none; 
+                                                border-radius: 5px; 
+                                                cursor: pointer;
+                                                font-size: 1em;
+                                            }
+                                            #nestedResult { 
+                                                margin-top: 10px; 
+                                                padding: 10px; 
+                                                background: white; 
+                                                border-radius: 5px; 
+                                                display: none;
+                                            }
+                                        </style>
+                                    </head>
+                                    <body>
+                                        <h4>Nested Frame Level</h4>
+                                        <p>This is the deeply nested frame!</p>
+                                        <button id='nestedButton'>Click Nested Button</button>
+                                        <div id='nestedResult'></div>
+                                        <script>
+                                            document.getElementById('nestedButton').onclick = function() {
+                                                const result = document.getElementById('nestedResult');
+                                                result.textContent = '🎯 Nested button clicked at ' + new Date().toLocaleTimeString();
+                                                result.style.display = 'block';
+                                            };
+                                        </script>
+                                    </body>
+                                </html>
+                            &quot;></iframe>
+                        </body>
+                    </html>
+                "></iframe>
+                <span class="selector-hint">Parent ID: parentFrame | Nested ID: nestedFrame | Button: nestedButton</span>
+            </div>
+        </section>
+
+        <!-- Multiple iFrames Section -->
+        <section class="practice-section">
+            <h2>Multiple iFrames on Same Page</h2>
+            <div class="hint">
+                <strong>Practice Goals:</strong> Switch between multiple different iframes on the same page
+            </div>
+
+            <div class="multi-iframe-container">
+                <div class="iframe-wrapper">
+                    <h3>Frame 1</h3>
+                    <iframe id="frame1" name="frame1" srcdoc="
+                        <html>
+                            <head>
+                                <style>
+                                    body { 
+                                        font-family: Arial; 
+                                        padding: 20px; 
+                                        background: #667eea; 
+                                        color: white;
+                                        text-align: center;
+                                    }
+                                    input { 
+                                        padding: 8px; 
+                                        margin: 10px; 
+                                        border-radius: 5px; 
+                                        border: none;
+                                        width: 80%;
+                                    }
+                                </style>
+                            </head>
+                            <body>
+                                <h4>Frame 1</h4>
+                                <input type='text' id='input1' placeholder='Frame 1 input' />
+                                <p id='output1'></p>
+                                <script>
+                                    document.getElementById('input1').addEventListener('input', function(e) {
+                                        document.getElementById('output1').textContent = 'You typed: ' + e.target.value;
+                                    });
+                                </script>
+                            </body>
+                        </html>
+                    "></iframe>
+                    <span class="selector-hint">ID: frame1 | Input: input1</span>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <h3>Frame 2</h3>
+                    <iframe id="frame2" name="frame2" srcdoc="
+                        <html>
+                            <head>
+                                <style>
+                                    body { 
+                                        font-family: Arial; 
+                                        padding: 20px; 
+                                        background: #764ba2; 
+                                        color: white;
+                                        text-align: center;
+                                    }
+                                    button { 
+                                        padding: 10px 20px; 
+                                        background: white; 
+                                        color: #764ba2; 
+                                        border: none; 
+                                        border-radius: 5px; 
+                                        cursor: pointer;
+                                        font-weight: bold;
+                                        margin: 10px;
+                                    }
+                                    #clickCount { 
+                                        font-size: 2em; 
+                                        margin-top: 10px;
+                                    }
+                                </style>
+                            </head>
+                            <body>
+                                <h4>Frame 2</h4>
+                                <button id='clickBtn'>Click Counter</button>
+                                <div id='clickCount'>0</div>
+                                <script>
+                                    let count = 0;
+                                    document.getElementById('clickBtn').onclick = function() {
+                                        count++;
+                                        document.getElementById('clickCount').textContent = count;
+                                    };
+                                </script>
+                            </body>
+                        </html>
+                    "></iframe>
+                    <span class="selector-hint">ID: frame2 | Button: clickBtn</span>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <h3>Frame 3</h3>
+                    <iframe id="frame3" name="frame3" srcdoc="
+                        <html>
+                            <head>
+                                <style>
+                                    body { 
+                                        font-family: Arial; 
+                                        padding: 20px; 
+                                        background: #f093fb; 
+                                        color: white;
+                                        text-align: center;
+                                    }
+                                    select { 
+                                        padding: 8px; 
+                                        margin: 10px; 
+                                        border-radius: 5px; 
+                                        border: none;
+                                        font-size: 1em;
+                                    }
+                                    #selection { 
+                                        margin-top: 10px; 
+                                        font-size: 1.2em;
+                                    }
+                                </style>
+                            </head>
+                            <body>
+                                <h4>Frame 3</h4>
+                                <select id='colorSelect'>
+                                    <option value=''>Select color</option>
+                                    <option value='Red'>Red</option>
+                                    <option value='Blue'>Blue</option>
+                                    <option value='Green'>Green</option>
+                                </select>
+                                <div id='selection'></div>
+                                <script>
+                                    document.getElementById('colorSelect').addEventListener('change', function(e) {
+                                        document.getElementById('selection').textContent = 'Selected: ' + e.target.value;
+                                    });
+                                </script>
+                            </body>
+                        </html>
+                    "></iframe>
+                    <span class="selector-hint">ID: frame3 | Select: colorSelect</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+</body>
+</html>

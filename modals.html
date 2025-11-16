@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modals - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>🪟 Modal Dialogs</h1>
+        <p class="subtitle">Practice opening, interacting with, and closing modal overlays</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Open modals, interact with form elements inside, and close them
+            </div>
+
+            <div class="modal-container">
+                <button id="openModalBtn" class="btn btn-primary">Open Modal</button>
+                <span class="selector-hint">Button ID: openModalBtn</span>
+            </div>
+
+            <!-- Modal Structure -->
+            <div id="myModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" id="closeModal">&times;</span>
+                    <h2>Modal Dialog</h2>
+                    <p>This is a modal dialog for automation practice.</p>
+                    <input type="text" id="modalInput" placeholder="Type something..." maxlength="20">
+                    <button id="modalSubmitBtn" class="btn btn-primary">Submit</button>
+                    <div id="modalResult"></div>
+                    <span class="selector-hint">Modal ID: myModal | Input ID: modalInput (Max: 20 chars) | Close: closeModal</span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Testing Tips:</h3>
+                <ul>
+                    <li>Wait for modal to be visible before interacting</li>
+                    <li>Can close by clicking X, outside modal, or ESC key</li>
+                    <li>Modal overlays the main content</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="modals.js"></script>
+</body>
+</html>

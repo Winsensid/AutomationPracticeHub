@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Windows - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>🪟 Multiple Windows & Tabs</h1>
+        <p class="subtitle">Practice switching between multiple browser windows and tabs</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Open new windows/tabs and switch between them
+            </div>
+
+            <div class="window-container">
+                <button id="openNewTab" class="btn btn-primary">Open New Tab</button>
+                <button id="openNewWindow" class="btn btn-primary">Open New Window</button>
+                <span class="selector-hint">IDs: openNewTab, openNewWindow</span>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Window Handling:</h3>
+                <div class="code-examples">
+                    <div class="code-example">
+                        <strong>Playwright:</strong>
+                        <code>const [newPage] = await Promise.all([context.waitForEvent('page'), page.click('#openNewTab')]);</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Selenium:</strong>
+                        <code>driver.switch_to.window(driver.window_handles[1])</code>
+                    </div>
+                </div>
+                <h4 style="margin-top: 20px;">Testing Steps:</h4>
+                <ul>
+                    <li>Store the original window handle</li>
+                    <li>Click to open new window/tab</li>
+                    <li>Wait for new window to appear</li>
+                    <li>Switch to the new window</li>
+                    <li>Interact with new window content</li>
+                    <li>Close and switch back to original</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="windows.js"></script>
+</body>
+</html>

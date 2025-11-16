@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>📊 Data Tables</h1>
+        <p class="subtitle">Practice extracting data from tables and interacting with rows</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Extract data from tables, find specific rows, and click row-specific actions
+            </div>
+
+            <div class="table-container">
+                <table id="usersTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-id="1">
+                            <td>1</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>Admin</td>
+                            <td><span class="status-active">Active</span></td>
+                            <td><button class="btn-small btn-edit" data-row="1">Edit</button></td>
+                        </tr>
+                        <tr data-id="2">
+                            <td>2</td>
+                            <td>Jane Smith</td>
+                            <td>jane@example.com</td>
+                            <td>User</td>
+                            <td><span class="status-active">Active</span></td>
+                            <td><button class="btn-small btn-edit" data-row="2">Edit</button></td>
+                        </tr>
+                        <tr data-id="3">
+                            <td>3</td>
+                            <td>Bob Johnson</td>
+                            <td>bob@example.com</td>
+                            <td>User</td>
+                            <td><span class="status-inactive">Inactive</span></td>
+                            <td><button class="btn-small btn-edit" data-row="3">Edit</button></td>
+                        </tr>
+                        <tr data-id="4">
+                            <td>4</td>
+                            <td>Alice Williams</td>
+                            <td>alice@example.com</td>
+                            <td>Moderator</td>
+                            <td><span class="status-active">Active</span></td>
+                            <td><button class="btn-small btn-edit" data-row="4">Edit</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <span class="selector-hint">Table ID: usersTable | Row attribute: data-id | Edit buttons: .btn-edit</span>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Testing Scenarios:</h3>
+                <ul>
+                    <li>Extract all user names from the table</li>
+                    <li>Find a specific user by email</li>
+                    <li>Count active vs inactive users</li>
+                    <li>Click edit button for a specific row</li>
+                    <li>Verify table has correct number of rows</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="tables.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - Automation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html" class="nav-home">← Home</a>
+    </nav>
+
+    <header>
+        <h1>🔔 JavaScript Alerts</h1>
+        <p class="subtitle">Practice handling alerts, confirms, and prompts</p>
+    </header>
+
+    <main>
+        <section class="practice-section">
+            <div class="hint">
+                <strong>Practice Goals:</strong> Handle JavaScript alerts, confirms, and prompts - accept, dismiss, and enter text
+            </div>
+
+            <div class="alert-container">
+                <div class="button-grid">
+                    <button id="alertBtn" class="btn btn-warning">Show Alert</button>
+                    <button id="confirmBtn" class="btn btn-warning">Show Confirm</button>
+                    <button id="promptBtn" class="btn btn-warning">Show Prompt</button>
+                </div>
+                <div id="alertResult" class="result-box"></div>
+                <span class="selector-hint">IDs: alertBtn, confirmBtn, promptBtn | Result: alertResult</span>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 How to Handle in Tests:</h3>
+                <div class="code-examples">
+                    <div class="code-example">
+                        <strong>Playwright:</strong>
+                        <code>page.on('dialog', dialog => dialog.accept());</code>
+                    </div>
+                    <div class="code-example">
+                        <strong>Selenium:</strong>
+                        <code>alert = Alert(driver); alert.accept()</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💻 Happy Automation Testing!</p>
+    </footer>
+
+    <!-- Hint Toggle Button -->
+    <div class="hint-toggle-container">
+        <button id="hintToggleBtn" class="hint-toggle-btn hints-hidden">
+            <span class="hint-icon">💡</span> Show Hints
+        </button>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="alerts.js"></script>
+</body>
+</html>
